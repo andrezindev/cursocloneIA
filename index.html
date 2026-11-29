@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- ============================================================
+     SEO E COMPARTILHAMENTO (WhatsApp / Instagram / Facebook)
+     PREENCHER: troque os textos, o endereço do site e a imagem.
+     A imagem de compartilhamento ideal: 1200x630 px, JPG, menos de 300 KB.
+     ============================================================ -->
+<title>Clone de IA: grave vídeos com a sua cara e a sua voz sem ligar a câmera</title>
+<meta name="description" content="Curso passo a passo para criar um clone de IA: um avatar digital com o seu rosto e a sua voz que grava vídeos por você. Sem saber programar, dá pra fazer pelo celular.">
+<meta name="theme-color" content="#0A0A0B">
+<!-- PREENCHER: endereço final da página -->
+<link rel="canonical" href="https://andrezindev.github.io/cursocloneIA/">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Clone de IA: grave vídeos sem aparecer na câmera">
+<meta property="og:description" content="Aprenda a criar um avatar com o seu rosto e a sua voz. Você escreve o texto, ele grava o vídeo.">
+<!-- PREENCHER: endereço da página e da imagem de compartilhamento (precisa ser link completo, com https) -->
+<meta property="og:url" content="https://andrezindev.github.io/cursocloneIA/">
+<meta property="og:image" content="https://andrezindev.github.io/cursocloneIA/fotos/compartilhar.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Foto do professor ao lado do clone de IA dele">
+<meta name="twitter:card" content="summary_large_image">
+
+<!-- Fontes (carregam sem travar a página) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Unbounded:wght@500;700;800&display=swap">
+
+<style>
+  :root{
+    --preto:#0A0A0B;
+    --preto-2:#141416;
+    --preto-3:#1C1C1F;
+    --linha-escura:#2A2A2F;
+    --claro:#F2F2EE;
+    --claro-2:#E6E6E0;
+    --linha-clara:#D3D3CC;
+    --lima:#C8FF2E;
+    --coral:#FF5B3A;
+    --cinza-escuro:#A1A1A8;   /* texto secundário no fundo preto (contraste 7:1) */
+    --cinza-claro:#55555C;    /* texto secundário no fundo claro (contraste 7:1) */
+
+    --f-titulo:"Unbounded", "Arial Black", system-ui, sans-serif;
+    --f-texto:"Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --f-mono:"Geist Mono", ui-monospace, Menlo, Consolas, monospace;
+
+    --max:1160px;
+    --raio:20px;
+  }
+
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+  body{
+    margin:0;background:var(--claro);color:var(--preto);
+    font-family:var(--f-texto);font-size:1.0625rem;line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  :focus-visible{outline:3px solid var(--coral);outline-offset:3px;border-radius:8px}
+
+  .wrap{width:100%;max-width:var(--max);margin:0 auto;padding-left:1.25rem;padding-right:1.25rem}
+  section{padding:4.5rem 0;position:relative}
+  @media (min-width:768px){section{padding:7rem 0}.wrap{padding-left:2rem;padding-right:2rem}}
+
+  .escuro{background:var(--preto);color:#fff}
+  .escuro .lead,.escuro .sec{color:var(--cinza-escuro)}
+
+  h1,h2,h3{font-family:var(--f-titulo);line-height:1.08;letter-spacing:-.03em;margin:0;font-weight:700}
+  h2{font-size:clamp(1.75rem,6.4vw,3.2rem)}
+  h3{font-size:1.05rem;font-weight:700;letter-spacing:-.01em;line-height:1.25}
+  p{margin:0 0 1rem}
+  .lead{font-size:1.15rem;color:var(--cinza-claro);max-width:38rem}
+  .sec{color:var(--cinza-claro)}
+  .lima{color:var(--lima)}
+  .grifo{background:var(--lima);color:var(--preto);padding:0 .18em;border-radius:.2em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+
+  /* Etiqueta de seção estilo interface: "01 / O QUE É" */
+  .tag{
+    display:inline-flex;align-items:center;gap:.6rem;margin-bottom:1.2rem;
+    font-family:var(--f-mono);font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--cinza-claro)
+  }
+  .tag b{font-weight:500;color:var(--preto);background:var(--lima);padding:.15rem .45rem;border-radius:6px}
+  .escuro .tag{color:var(--cinza-escuro)}
+
+  /* Fundo quadriculado fino (sem brilho) */
+  .grade{
+    background-image:
+      linear-gradient(var(--linha-escura) 1px, transparent 1px),
+      linear-gradient(90deg, var(--linha-escura) 1px, transparent 1px);
+    background-size:48px 48px;background-position:-1px -1px;
+  }
+  .grade-clara{
+    background-image:
+      linear-gradient(var(--claro-2) 1px, transparent 1px),
+      linear-gradient(90deg, var(--claro-2) 1px, transparent 1px);
+    background-size:48px 48px;
+  }
+
+  /* Botão de compra */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:.9rem;
+    min-height:60px;padding:.55rem .6rem .55rem 1.6rem;border-radius:999px;
+    background:var(--lima);color:var(--preto);text-decoration:none;
+    font-family:var(--f-texto);font-weight:600;font-size:1.1rem;
+    border:0;transition:background .15s, transform .15s;
+  }
+  .btn .seta{
+    flex:none;width:44px;height:44px;border-radius:50%;background:var(--preto);color:var(--lima);
+    display:grid;place-items:center;transition:transform .2s
+  }
+  .btn:hover{background:#fff}
+  .btn:hover .seta{transform:rotate(-45deg)}
+  .btn:active{transform:scale(.98)}
+  .btn-grande{min-height:68px;font-size:1.2rem;padding-left:2rem}
+  .btn-grande .seta{width:52px;height:52px}
+  .btn-bloco{width:100%;justify-content:space-between}
+  @media (max-width:420px){.btn-grande{font-size:1.04rem;padding-left:1.4rem}}
+  @media (min-width:600px){.btn-bloco{width:auto;justify-content:center}}
+  .btn-preto{background:var(--preto);color:#fff}
+  .btn-preto .seta{background:var(--lima);color:var(--preto)}
+  .btn-preto:hover{background:#222}
+  .nota-btn{font-family:var(--f-mono);font-size:.82rem;color:var(--cinza-escuro);margin-top:.9rem;letter-spacing:.02em}
+
+  /* Placeholder de foto/print: some quando a imagem real carrega */
+  .ph{position:relative;overflow:hidden;background:var(--claro-2);border:1.5px dashed #A9A9A2;border-radius:14px}
+  .escuro .ph{background:var(--preto-3);border-color:#3C3C42}
+  .ph::before{
+    content:attr(data-rotulo);position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    text-align:center;padding:1rem;font-family:var(--f-mono);font-size:.75rem;color:var(--cinza-claro);line-height:1.4;
+  }
+  .escuro .ph::before{color:var(--cinza-escuro)}
+  .ph img{position:relative;width:100%;height:100%;object-fit:cover;z-index:1}
+  .ph.ok{border-style:solid;border-color:transparent}
+
+  /* Onda de áudio animada */
+  .onda{display:inline-flex;align-items:center;gap:3px;height:18px}
+  .onda i{width:3px;border-radius:2px;background:var(--lima);animation:onda 1.1s ease-in-out infinite}
+  .onda i:nth-child(1){height:40%;animation-delay:-.1s}
+  .onda i:nth-child(2){height:90%;animation-delay:-.5s}
+  .onda i:nth-child(3){height:60%;animation-delay:-.3s}
+  .onda i:nth-child(4){height:100%;animation-delay:-.7s}
+  .onda i:nth-child(5){height:50%;animation-delay:-.2s}
+  @keyframes onda{50%{transform:scaleY(.35)}}
+
+  /* ---------- TOPO ---------- */
+  .hero{padding:0 0 4.5rem;overflow:hidden}
+  .barra{display:flex;align-items:center;justify-content:space-between;padding-top:1.1rem;padding-bottom:1.1rem}
+  .logo{font-family:var(--f-titulo);font-weight:800;font-size:1rem;letter-spacing:-.02em;display:flex;align-items:center;gap:.5rem}
+  .logo i{width:22px;height:22px;border-radius:6px;background:var(--lima);display:inline-block;position:relative}
+  .logo i::after{content:"";position:absolute;inset:6px;border-radius:50%;background:var(--preto)}
+  .chip{
+    display:inline-flex;align-items:center;gap:.5rem;font-family:var(--f-mono);font-size:.75rem;letter-spacing:.04em;
+    border:1px solid var(--linha-escura);background:var(--preto-2);color:#E4E4E7;padding:.4rem .8rem;border-radius:999px
+  }
+  .chip .ponto{width:7px;height:7px;border-radius:50%;background:var(--lima);animation:pisca 1.4s infinite}
+  @keyframes pisca{50%{opacity:.25}}
+
+  .hero-conteudo{text-align:center;padding-top:2.5rem}
+  .hero h1{font-size:clamp(2.1rem,9.4vw,5.2rem);max-width:13ch;margin:1.4rem auto 0;font-weight:800;text-transform:uppercase;letter-spacing:-.035em;line-height:1}
+  .hero .sub{font-size:clamp(1.05rem,3.6vw,1.3rem);color:var(--cinza-escuro);max-width:33rem;margin:1.3rem auto 2.4rem}
+
+  .video{
+    position:relative;max-width:940px;margin:0 auto;aspect-ratio:16/9;border-radius:var(--raio);overflow:hidden;
+    background:var(--preto-2);border:1px solid var(--linha-escura);
+  }
+  .video iframe,.video video{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .video-capa{
+    position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;cursor:pointer;background:transparent;color:#fff;font:inherit;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .video-capa img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .video-play{
+    position:relative;z-index:2;width:84px;height:84px;border-radius:50%;background:var(--lima);
+    display:grid;place-items:center;transition:transform .15s
+  }
+  .video-capa:hover .video-play{transform:scale(1.08)}
+  .ui-topo,.ui-base{
+    position:absolute;z-index:2;left:.9rem;right:.9rem;display:flex;justify-content:space-between;align-items:center;
+    font-family:var(--f-mono);font-size:.7rem;color:#D4D4D8;letter-spacing:.04em
+  }
+  .ui-topo{top:.8rem}
+  .ui-base{bottom:.8rem}
+  .ui-pill{background:rgba(10,10,11,.75);border:1px solid var(--linha-escura);padding:.3rem .65rem;border-radius:999px;display:inline-flex;align-items:center;gap:.45rem}
+  .ui-rec{width:7px;height:7px;border-radius:50%;background:var(--coral);animation:pisca 1.4s infinite}
+  .cantos::before,.cantos::after{content:"";position:absolute;z-index:2;width:22px;height:22px;border:2px solid var(--lima)}
+  .cantos::before{top:2.6rem;left:.9rem;border-right:0;border-bottom:0}
+  .cantos::after{bottom:2.6rem;right:.9rem;border-left:0;border-top:0}
+  @media (max-width:480px){.ui-base .some-mob{display:none}.cantos::before,.cantos::after{display:none}}
+  .hero .cta{margin-top:2.4rem}
+
+  /* ---------- O QUE É ---------- */
+  .oque-grid{display:grid;gap:3rem}
+  @media (min-width:900px){.oque-grid{grid-template-columns:1fr 1fr;gap:4.5rem;align-items:center}}
+  .oque p{font-size:1.1rem}
+  .exemplo{margin-top:1.75rem;padding:1.3rem 1.4rem;background:#fff;border:1px solid var(--linha-clara);border-radius:16px}
+  .exemplo .rot{font-family:var(--f-mono);font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--cinza-claro);display:block;margin-bottom:.4rem}
+
+  /* Comparação: você x clone */
+  .comparar{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;max-width:520px;margin:0 auto}
+  .comparar figure{margin:0}
+  .comparar .ph{aspect-ratio:9/16;border-radius:20px}
+  .comparar figcaption{font-size:.92rem;line-height:1.4;margin-top:.7rem;color:var(--cinza-claro)}
+  .comparar figcaption b{display:block;color:var(--preto);font-weight:600;font-size:1rem}
+  .etq-foto{
+    position:absolute;z-index:2;left:.6rem;top:.6rem;font-family:var(--f-mono);font-size:.7rem;
+    background:var(--preto);color:#fff;padding:.3rem .65rem;border-radius:999px
+  }
+  .etq-foto.lima-bg{background:var(--lima);color:var(--preto)}
+  .app-legenda{font-family:var(--f-mono);font-size:.75rem;color:var(--cinza-claro);text-align:center;margin-top:1.1rem}
+
+  /* ---------- PARA QUEM ---------- */
+  .perfis{list-style:none;margin:2.5rem 0 0;padding:0}
+  .perfis li{
+    display:grid;grid-template-columns:3rem 1fr;gap:.35rem 1rem;padding:1.5rem 0;border-top:1px solid var(--linha-clara);
+    transition:background .2s
+  }
+  .perfis li:last-child{border-bottom:1px solid var(--linha-clara)}
+  .perfis .n{grid-row:span 2;font-family:var(--f-mono);font-size:.85rem;color:var(--cinza-claro);padding-top:.15rem}
+  .perfis h3{grid-column:2;font-size:clamp(1.1rem,4.2vw,1.6rem)}
+  .perfis p{grid-column:2;margin:0;color:var(--cinza-claro)}
+  @media (min-width:900px){
+    .perfis li{grid-template-columns:5rem 1.1fr 1fr;align-items:center;gap:2rem;padding:1.8rem 1rem;border-radius:0}
+    .perfis .n{grid-row:auto}
+    .perfis p{grid-column:3}
+    .perfis li:hover{background:var(--lima)}
+    .perfis li:hover p,.perfis li:hover .n{color:var(--preto)}
+  }
+  .nao-e{margin-top:2rem;font-size:.98rem;color:var(--cinza-claro);max-width:42rem;padding-left:1rem;border-left:3px solid var(--coral)}
+  .nao-e b{color:var(--preto)}
+
+  /* ---------- MÓDULOS (bento) ---------- */
+  .bento{margin-top:2.75rem;display:grid;gap:.8rem;grid-template-columns:1fr}
+  .mod{background:var(--preto-2);border:1px solid var(--linha-escura);border-radius:var(--raio);padding:1.4rem 1.4rem 1.5rem;display:flex;flex-direction:column;gap:.6rem}
+  .mod .cod{font-family:var(--f-mono);font-size:.75rem;color:var(--lima)}
+  .mod h3{color:#fff;font-size:1.1rem}
+  .mod p{margin:0;color:var(--cinza-escuro);font-size:.98rem}
+  .mod.bonus{background:var(--lima);border-color:var(--lima)}
+  .mod.bonus .cod,.mod.bonus h3,.mod.bonus p{color:var(--preto)}
+  .mod.bonus{flex-direction:row;align-items:center;gap:1.2rem}
+  .mod.bonus > div{display:flex;flex-direction:column;gap:.5rem}
+  .cadeado{flex:none;width:58px;height:58px;border-radius:16px;background:var(--preto);color:var(--lima);display:grid;place-items:center;animation:balanca 2.4s ease-in-out infinite}
+  @keyframes balanca{0%,80%,100%{transform:rotate(0)}85%{transform:rotate(-8deg)}90%{transform:rotate(8deg)}95%{transform:rotate(-4deg)}}
+  @media (min-width:700px){.bento{grid-template-columns:repeat(2,1fr)}.mod.bonus{grid-column:1/-1}}
+  @media (min-width:1000px){
+    .bento{grid-template-columns:repeat(6,1fr)}
+    .mod{grid-column:span 3;min-height:190px}
+    .mod.bonus{grid-column:span 6;min-height:0}
+    .mod.bonus h3{font-size:1.5rem}
+  }
+
+  /* ---------- PASSO A PASSO ---------- */
+  .passos{margin-top:3rem;display:grid;gap:.8rem;counter-reset:p}
+  .passo{background:#fff;border:1px solid var(--linha-clara);border-radius:var(--raio);padding:1.4rem;position:relative}
+  .passo .topo{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.6rem}
+  .passo .num{font-family:var(--f-titulo);font-weight:800;font-size:2.4rem;line-height:1;letter-spacing:-.04em}
+  .passo .tempo{font-family:var(--f-mono);font-size:.72rem;background:var(--claro);border:1px solid var(--linha-clara);padding:.25rem .6rem;border-radius:999px}
+  .passo h3{margin-bottom:.4rem}
+  .passo p{margin:0;color:var(--cinza-claro);font-size:.98rem}
+  .passo .barra-prog{margin-top:1.3rem;height:4px;border-radius:4px;background:var(--claro-2);overflow:hidden}
+  .passo .barra-prog i{display:block;height:100%;background:var(--preto)}
+  .passo:last-child{background:var(--preto);color:#fff;border-color:var(--preto)}
+  .passo:last-child p{color:var(--cinza-escuro)}
+  .passo:last-child .num{color:var(--lima)}
+  .passo:last-child .tempo{background:var(--preto-3);border-color:var(--linha-escura);color:#fff}
+  .passo:last-child .barra-prog{background:var(--linha-escura)}
+  .passo:last-child .barra-prog i{background:var(--lima)}
+  @media (min-width:700px){.passos{grid-template-columns:repeat(2,1fr)}}
+  @media (min-width:1000px){.passos{grid-template-columns:repeat(4,1fr)}}
+
+  .prints{margin-top:3rem;display:grid;grid-template-columns:repeat(2,1fr);gap:.8rem}
+  .prints .ph{aspect-ratio:4/3}
+  .prints .ph:nth-child(3){grid-column:1/-1;aspect-ratio:16/9}
+  @media (min-width:900px){.prints{grid-template-columns:repeat(3,1fr)}.prints .ph:nth-child(3){grid-column:auto;aspect-ratio:4/3}}
+  .prints-legenda{font-family:var(--f-mono);font-size:.75rem;color:var(--cinza-claro);margin-top:.9rem}
+
+  /* ---------- INCLUSO ---------- */
+  .incluso-grid{display:grid;gap:2.5rem}
+  @media (min-width:900px){.incluso-grid{grid-template-columns:.9fr 1.1fr;gap:4.5rem;align-items:start}}
+  .lista-inc{list-style:none;margin:0;padding:0;border-top:1px solid var(--linha-escura)}
+  .lista-inc li{display:flex;align-items:center;gap:1rem;padding:1.05rem 0;border-bottom:1px solid var(--linha-escura)}
+  .lista-inc .ck{flex:none;width:28px;height:28px;border-radius:8px;background:var(--lima);color:var(--preto);display:grid;place-items:center}
+  .lista-inc .txt{flex:1}
+  .lista-inc .val{font-family:var(--f-mono);font-size:.8rem;color:var(--cinza-escuro);text-align:right}
+
+  /* ---------- SOBRE MIM ---------- */
+  .sobre-grid{display:grid;gap:2.5rem;align-items:center}
+  @media (min-width:800px){.sobre-grid{grid-template-columns:.85fr 1.15fr;gap:4.5rem}}
+  .foto{position:relative;max-width:400px;margin:0 auto;width:100%}
+  .foto .ph{aspect-ratio:4/5;border-radius:28px}
+  .foto .adesivo{
+    position:absolute;z-index:3;right:-.5rem;bottom:1.5rem;transform:rotate(-6deg);
+    background:var(--lima);color:var(--preto);font-family:var(--f-titulo);font-weight:700;font-size:.85rem;
+    padding:.6rem .95rem;border-radius:12px;line-height:1.2;max-width:12rem
+  }
+  .foto .adesivo-2{
+    position:absolute;z-index:3;left:-.4rem;top:1.4rem;transform:rotate(4deg);
+    background:var(--preto);color:#fff;font-family:var(--f-mono);font-size:.72rem;padding:.4rem .7rem;border-radius:999px
+  }
+  .sobre p{font-size:1.1rem}
+
+  /* ---------- PREÇO ---------- */
+  .preco{text-align:center}
+  .oferta{
+    max-width:580px;margin:2.5rem auto 0;background:var(--preto-2);border:1px solid var(--linha-escura);border-radius:28px;
+    padding:2rem 1.4rem 1.6rem;position:relative;text-align:left
+  }
+  .oferta-topo{display:flex;justify-content:space-between;align-items:center;gap:1rem;font-family:var(--f-mono);font-size:.75rem;color:var(--cinza-escuro)}
+  .oferta-topo .etq{background:var(--lima);color:var(--preto);padding:.25rem .6rem;border-radius:999px}
+  .oferta .parcela{font-family:var(--f-titulo);font-weight:800;font-size:clamp(2.5rem,12vw,4.2rem);line-height:1;margin:1.4rem 0 .5rem;letter-spacing:-.04em}
+  .oferta .parcela small{display:block;font-family:var(--f-mono);font-weight:400;font-size:.85rem;letter-spacing:.02em;color:var(--cinza-escuro);margin-bottom:.4rem}
+  .oferta .avista{color:var(--cinza-escuro);margin:0 0 1.6rem}
+  .oferta .avista b{color:#fff}
+  .oferta .btn{width:100%;justify-content:space-between}
+  .pagamento{font-family:var(--f-mono);font-size:.75rem;color:var(--cinza-escuro);margin:1rem 0 0;text-align:center}
+  .garantia{
+    display:flex;gap:1.1rem;align-items:center;text-align:left;max-width:580px;margin:.8rem auto 0;
+    padding:1.2rem 1.4rem;border:1px solid var(--linha-escura);border-radius:20px
+  }
+  .selo{
+    flex:none;width:68px;height:68px;border-radius:50%;border:2px solid var(--lima);color:var(--lima);
+    display:grid;place-items:center;text-align:center;font-family:var(--f-titulo);font-weight:800;line-height:.9;font-size:1.5rem
+  }
+  .selo small{display:block;font-family:var(--f-mono);font-weight:400;font-size:.58rem;letter-spacing:.08em}
+  .garantia p{margin:0;font-size:.98rem;color:#D4D4D8}
+  .garantia b{color:#fff}
+
+  /* ---------- FAQ ---------- */
+  .faq-grid{display:grid;gap:2rem}
+  @media (min-width:900px){.faq-grid{grid-template-columns:.8fr 1.2fr;gap:4rem}}
+  .perguntas{display:grid;gap:.6rem}
+  details{background:#fff;border:1px solid var(--linha-clara);border-radius:16px;transition:border-color .2s}
+  details[open]{border-color:var(--preto)}
+  summary{
+    list-style:none;cursor:pointer;padding:1.15rem 3.6rem 1.15rem 1.25rem;position:relative;
+    font-weight:600;font-size:1.06rem;line-height:1.35;min-height:44px
+  }
+  summary::-webkit-details-marker{display:none}
+  summary::after{
+    content:"+";position:absolute;right:1rem;top:50%;transform:translateY(-50%);
+    width:2rem;height:2rem;border-radius:50%;background:var(--claro);
+    display:grid;place-items:center;font-size:1.2rem;line-height:1;font-weight:400;transition:transform .2s, background .2s
+  }
+  details[open] summary::after{transform:translateY(-50%) rotate(45deg);background:var(--lima)}
+  details .resp{padding:0 1.25rem 1.25rem;color:var(--cinza-claro)}
+  details .resp p:last-child{margin:0}
+
+  /* ---------- CHAMADA FINAL (verde-limão) ---------- */
+  .final{background:var(--lima);color:var(--preto);text-align:center;overflow:hidden}
+  .final h2{font-size:clamp(1.9rem,7.4vw,4rem);text-transform:uppercase;font-weight:800;max-width:16ch;margin:0 auto;letter-spacing:-.035em;line-height:1}
+  .final p{max-width:32rem;margin:1.3rem auto 2.2rem;font-size:1.15rem}
+  .final .nota-btn{color:#2B3A00}
+  .letreiro{
+    margin-top:4rem;white-space:nowrap;overflow:hidden;border-top:1.5px solid var(--preto);border-bottom:1.5px solid var(--preto);
+    font-family:var(--f-mono);font-size:.85rem;padding:.7rem 0;letter-spacing:.04em
+  }
+  .letreiro span{display:inline-block;animation:correr 22s linear infinite}
+  @keyframes correr{to{transform:translateX(-50%)}}
+
+  footer{background:var(--preto);color:var(--cinza-escuro);font-size:.85rem;padding:2rem 0 7rem;font-family:var(--f-mono)}
+  @media (min-width:768px){footer{padding-bottom:2rem}}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:.75rem 1.5rem;justify-content:space-between}
+  footer a{color:#E4E4E7}
+
+  /* ---------- BOTÃO FIXO NO CELULAR ---------- */
+  .fixo{
+    position:fixed;left:.6rem;right:.6rem;bottom:calc(.6rem + env(safe-area-inset-bottom));z-index:50;
+    padding:.5rem .5rem .5rem 1.1rem;background:var(--preto);color:#fff;border:1px solid var(--linha-escura);border-radius:999px;
+    display:flex;align-items:center;gap:.8rem;
+    transform:translateY(140%);transition:transform .3s cubic-bezier(.2,.8,.2,1)
+  }
+  .fixo.on{transform:none}
+  .fixo .info{font-family:var(--f-mono);font-size:.72rem;line-height:1.25;flex:1;min-width:0;color:var(--cinza-escuro)}
+  .fixo .info b{display:block;font-family:var(--f-texto);font-weight:600;font-size:.95rem;color:#fff}
+  .fixo .btn{min-height:50px;padding:.4rem .4rem .4rem 1.1rem;font-size:.98rem;gap:.6rem}
+  .fixo .btn .seta{width:38px;height:38px}
+  @media (min-width:768px){.fixo{display:none}}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     PREENCHER — resumo do que trocar neste arquivo:
+     1. LINK_CAKTO e VIDEO_URL: no <script> lá embaixo, logo no começo.
+     2. Fotos: coloque os arquivos numa pasta "fotos" ao lado deste
+        arquivo, com os nomes indicados em cada <img>.
+     3. Textos marcados com [PREENCHER] (busque por esta palavra).
+     ============================================================ -->
+
+<main>
+
+<!-- ============ 1. TOPO ============ -->
+<section class="hero escuro grade" aria-labelledby="titulo">
+  <header class="wrap barra">
+    <!-- PREENCHER: nome do curso / sua marca -->
+    <span class="logo"><i aria-hidden="true"></i>Clone de IA</span>
+    <span class="chip"><span class="ponto" aria-hidden="true"></span>Turma aberta</span>
+  </header>
+
+  <div class="wrap hero-conteudo">
+    <span class="chip"><span class="onda" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Sua cara. Sua voz. Sem câmera.</span>
+    <h1 id="titulo">Grave vídeos <span class="lima">sem</span> ligar a câmera</h1>
+    <p class="sub">Aprenda a criar um clone de IA com a sua cara e a sua voz. Você escreve o texto, ele grava o vídeo.</p>
+
+    <!-- COLE AQUI O LINK DO VÍDEO
+         Não precisa mexer no HTML abaixo: cole o link na constante VIDEO_URL,
+         no <script> no fim da página. Aceita:
+           • YouTube:  https://www.youtube.com/watch?v=XXXXXXXX  ou  https://youtu.be/XXXXXXXX
+           • Vimeo:    https://vimeo.com/123456789
+           • Arquivo:  fotos/apresentacao.mp4  (ou um link .mp4)
+         O vídeo só carrega quando a pessoa aperta o play, então a página não fica pesada.
+         Capa do vídeo (opcional): fotos/capa-video.jpg (1280x720). -->
+    <div class="video cantos" id="video">
+      <button type="button" class="video-capa" id="videoCapa" aria-label="Assistir ao vídeo de apresentação do curso">
+        <img src="fotos/capa-video.jpg" alt="" loading="lazy" onerror="this.remove()">
+        <span class="ui-topo" aria-hidden="true">
+          <span class="ui-pill"><span class="ui-rec"></span>REC</span>
+          <span class="ui-pill">clone_v1.mp4</span>
+        </span>
+        <span class="video-play" aria-hidden="true">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="#0A0A0B"><path d="M8 5.5v13l10.5-6.5z"/></svg>
+        </span>
+        <span class="ui-base" aria-hidden="true">
+          <span class="ui-pill" id="videoLegenda">Assista: 2 min explicando tudo</span>
+          <span class="ui-pill some-mob"><span class="onda"><i></i><i></i><i></i><i></i><i></i></span>áudio: sua voz</span>
+        </span>
+      </button>
+    </div>
+
+    <div class="cta">
+      <a class="btn btn-grande btn-bloco" data-comprar href="#preco" id="ctaTopo">
+        Quero garantir minha vaga
+        <span class="seta" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+      <!-- PREENCHER: preço resumido -->
+      <p class="nota-btn">Só R$ 24,90 · garantia de 7 dias</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2. O QUE É ============ -->
+<section class="oque" aria-labelledby="t-oque">
+  <div class="wrap oque-grid">
+    <div>
+      <p class="tag"><b>01</b>O que é</p>
+      <h2 id="t-oque">Tá, mas o que é um <span class="grifo">clone de IA</span>?</h2>
+      <p class="lead" style="margin-top:1.4rem">É uma versão digital de você. Ela tem o seu rosto, o seu jeito de falar e a sua voz.</p>
+      <p>Funciona assim: você grava um vídeo curto uma vez só, olhando pra câmera e falando normal. A ferramenta aprende como você se mexe e como a sua voz soa.</p>
+      <p>Depois disso, toda vez que precisar de um vídeo, você só escreve o que quer dizer. O clone fala o texto por você, com a sua cara, em poucos minutos.</p>
+
+      <div class="exemplo">
+        <span class="rot">Exemplo do dia a dia</span>
+        <p style="margin:0">Segunda de manhã, cabelo bagunçado, casa barulhenta, e você precisa postar o vídeo da promoção da semana. Em vez de se arrumar e gravar dez vezes até sair certo, você digita o texto no celular, toma um café e o vídeo fica pronto.</p>
+      </div>
+    </div>
+
+    <div>
+      <div class="comparar">
+        <figure>
+          <!-- FOTO: você gravando o vídeo de treino (vertical, 9:16). Arquivo: fotos/gravando.jpg -->
+          <div class="ph" data-rotulo="FOTO: você gravando o vídeo de treino">
+            <img src="fotos/gravando.jpg" alt="Eu gravando o vídeo de treino do clone com o celular" loading="lazy" onerror="this.remove()" onload="this.parentNode.classList.add('ok')">
+            <span class="etq-foto">● você</span>
+          </div>
+          <figcaption><b>Você, uma vez</b>Grava 2 minutos pra ensinar a ferramenta.</figcaption>
+        </figure>
+        <figure>
+          <!-- PRINT: um frame do seu clone falando (vertical, 9:16). Arquivo: fotos/clone.jpg -->
+          <div class="ph" data-rotulo="PRINT: o seu clone falando num vídeo pronto">
+            <img src="fotos/clone.jpg" alt="Print de um vídeo feito pelo meu clone de IA" loading="lazy" onerror="this.remove()" onload="this.parentNode.classList.add('ok')">
+            <span class="etq-foto lima-bg">● clone</span>
+          </div>
+          <figcaption><b>O clone, sempre que quiser</b>Fala qualquer texto que você escrever.</figcaption>
+        </figure>
+      </div>
+      <p class="app-legenda">Consegue dizer qual é qual? Muita gente não consegue.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3. PARA QUEM É ============ -->
+<section class="grade-clara" aria-labelledby="t-quem" style="border-top:1px solid var(--linha-clara)">
+  <div class="wrap">
+    <p class="tag"><b>02</b>Para quem é</p>
+    <h2 id="t-quem">Feito pra quem precisa aparecer, mas <span class="grifo">não aguenta mais gravar</span>.</h2>
+
+    <!-- PREENCHER: ajuste os perfis se quiser -->
+    <ul class="perfis">
+      <li>
+        <span class="n" aria-hidden="true">/01</span>
+        <h3>Quem cria conteúdo</h3>
+        <p>Você sabe que precisa postar todo dia, mas gravar, regravar e editar come a sua semana inteira.</p>
+      </li>
+      <li>
+        <span class="n" aria-hidden="true">/02</span>
+        <h3>Quem vende pelo Instagram ou WhatsApp</h3>
+        <p>Você quer mostrar produto, explicar preço e responder dúvidas em vídeo sem parar o atendimento pra se filmar.</p>
+      </li>
+      <li>
+        <span class="n" aria-hidden="true">/03</span>
+        <h3>Quem tem vergonha de câmera</h3>
+        <p>Você trava, esquece a fala, não gosta de como fica. Com o clone, grava uma vez com calma e pronto.</p>
+      </li>
+      <li>
+        <span class="n" aria-hidden="true">/04</span>
+        <h3>Quem dá aula ou presta serviço</h3>
+        <p>Professor, nutricionista, corretor, advogado: dá pra fazer vídeos explicativos para clientes sem montar estúdio.</p>
+      </li>
+      <li>
+        <span class="n" aria-hidden="true">/05</span>
+        <h3>Quem tem pouco tempo</h3>
+        <p>Trabalha fora, cuida de filho, faz tudo sozinho. Escrever um texto cabe no intervalo do almoço.</p>
+      </li>
+    </ul>
+    <p class="nao-e"><b>Pra quem não é:</b> se você procura um jeito de enganar pessoas ou fingir ser outra pessoa, este curso não é pra você. A gente ensina a clonar <b>você mesmo</b>, com transparência.</p>
+  </div>
+</section>
+
+<!-- ============ 4. O QUE VOCÊ VAI APRENDER ============ -->
+<section class="escuro" aria-labelledby="t-mod">
+  <div class="wrap">
+    <p class="tag"><b>03</b>Conteúdo</p>
+    <h2 id="t-mod">O que tem dentro do curso</h2>
+    <p class="lead" style="margin-top:1rem">Aulas curtas, na ordem certa. Você assiste uma, faz junto, passa pra próxima.</p>
+
+    <!-- PREENCHER: troque pelos nomes e descrições reais dos seus módulos -->
+    <div class="bento">
+      <article class="mod">
+        <span class="cod">MÓDULO 01</span>
+        <h3>Criando seu primeiro clone de IA</h3>
+        <p>Do zero: gravar o vídeo de treino, clonar a voz e gerar o primeiro vídeo com a sua cara.</p>
+      </article>
+      <article class="mod">
+        <span class="cod">MÓDULO 02</span>
+        <h3>Clone viral para moda</h3>
+        <p>Como usar o clone pra mostrar roupa, look e produto em vídeos que prendem a atenção no Instagram.</p>
+      </article>
+      <article class="mod">
+        <span class="cod">MÓDULO 03</span>
+        <h3>Clonando dança do TikTok</h3>
+        <p>Pegue uma dança que está em alta e coloque o seu clone pra dançar, sem você precisar dançar.</p>
+      </article>
+      <article class="mod">
+        <span class="cod">MÓDULO 04</span>
+        <h3>Clonando objetos</h3>
+        <p>Transforme produtos e objetos em vídeos com IA, sem estúdio e sem precisar filmar cada peça.</p>
+      </article>
+      <article class="mod bonus">
+        <span class="cadeado" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg></span>
+        <div>
+          <span class="cod">MÓDULO BÔNUS · SURPRESA</span>
+          <h3>Esse eu só mostro pra quem entrar.</h3>
+          <p>Um módulo extra que não está na lista. Você descobre o que é assim que acessar o curso.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5. COMO FUNCIONA ============ -->
+<section aria-labelledby="t-passos">
+  <div class="wrap">
+    <p class="tag"><b>04</b>Passo a passo</p>
+    <h2 id="t-passos">Do zero ao clone pronto, em 4 passos</h2>
+
+    <!-- PREENCHER: ajuste os tempos se forem diferentes -->
+    <div class="passos">
+      <div class="passo">
+        <div class="topo"><span class="num">01</span><span class="tempo">10 min</span></div>
+        <h3>Você entra no curso</h3>
+        <p>Recebe o acesso por e-mail e assiste à primeira aula.</p>
+        <div class="barra-prog" aria-hidden="true"><i style="width:25%"></i></div>
+      </div>
+      <div class="passo">
+        <div class="topo"><span class="num">02</span><span class="tempo">~30 min</span></div>
+        <h3>Grava o vídeo de treino</h3>
+        <p>Uma vez só, com o celular, seguindo o roteiro que eu te passo.</p>
+        <div class="barra-prog" aria-hidden="true"><i style="width:50%"></i></div>
+      </div>
+      <div class="passo">
+        <div class="topo"><span class="num">03</span><span class="tempo">1 tarde</span></div>
+        <h3>Cria o clone e a voz</h3>
+        <p>Sobe o vídeo na ferramenta, ajusta a voz e espera ela processar.</p>
+        <div class="barra-prog" aria-hidden="true"><i style="width:75%"></i></div>
+      </div>
+      <div class="passo">
+        <div class="topo"><span class="num">04</span><span class="tempo">minutos/vídeo</span></div>
+        <h3>Escreve e publica</h3>
+        <p>Daqui pra frente: digita o texto, o vídeo sai pronto pra postar.</p>
+        <div class="barra-prog" aria-hidden="true"><i style="width:100%"></i></div>
+      </div>
+    </div>
+
+    <!-- PRINTS do clone funcionando (horizontal, 4:3). Arquivos: fotos/print-1.jpg, print-2.jpg, print-3.jpg -->
+    <div class="prints">
+      <div class="ph" data-rotulo="PRINT: tela da ferramenta criando o avatar">
+        <img src="fotos/print-1.jpg" alt="Print da ferramenta criando o avatar a partir do vídeo de treino" loading="lazy" onerror="this.remove()" onload="this.parentNode.classList.add('ok')">
+      </div>
+      <div class="ph" data-rotulo="PRINT: texto sendo digitado para o clone falar">
+        <img src="fotos/print-2.jpg" alt="Print do texto sendo digitado para o clone falar" loading="lazy" onerror="this.remove()" onload="this.parentNode.classList.add('ok')">
+      </div>
+      <div class="ph" data-rotulo="PRINT: vídeo pronto postado no Instagram">
+        <img src="fotos/print-3.jpg" alt="Print de um vídeo feito com o clone já publicado no Instagram" loading="lazy" onerror="this.remove()" onload="this.parentNode.classList.add('ok')">
+      </div>
+    </div>
+    <p class="prints-legenda">// prints reais do meu clone funcionando</p>
+  </div>
+</section>
+
+<!-- ============ 6. O QUE ESTÁ INCLUSO ============ -->
+<section class="escuro" aria-labelledby="t-inc">
+  <div class="wrap incluso-grid">
+    <div>
+      <p class="tag"><b>05</b>Incluso</p>
+      <h2 id="t-inc">O que você leva</h2>
+      <p class="lead" style="margin-top:1rem">Sem letra miúda. É isso aqui que você recebe quando entra.</p>
+    </div>
+
+    <!-- PREENCHER: confira cada item e o tempo de acesso -->
+    <ul class="lista-inc">
+      <li><span class="ck" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><span class="txt">Aulas em vídeo</span><span class="val">4 módulos + bônus</span></li>
+      <li><span class="ck" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><span class="txt">Tempo de acesso</span><span class="val">vitalício</span></li>
+      <li><span class="ck" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><span class="txt">Módulo bônus surpresa</span><span class="val">incluso</span></li>
+      <li><span class="ck" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><span class="txt">Suporte para dúvidas</span><span class="val"><a href="https://wa.me/5562993045038?text=Oi%2C%20Andr%C3%A9!%20Tenho%20uma%20d%C3%BAvida%20sobre%20o%20curso%20Clone%20de%20IA.">WhatsApp</a></span></li>
+      <li><span class="ck" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><span class="txt">Atualizações quando as ferramentas mudarem</span><span class="val">incluso</span></li>
+      <li><span class="ck" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><span class="txt">Funciona no celular e no computador</span><span class="val">sim</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 7. SOBRE MIM ============ -->
+<section class="sobre" aria-labelledby="t-sobre">
+  <div class="wrap sobre-grid">
+    <div class="foto">
+      <!-- FOTO: sua foto real (vertical, 4:5, natural, sem filtro pesado). Arquivo: fotos/eu.jpg -->
+      <div class="ph" data-rotulo="FOTO: você (vertical, 4:5)">
+        <img src="fotos/eu.jpg" alt="Foto de André Azevedo, criador do curso Clone de IA" loading="lazy" onerror="this.remove()" onload="this.parentNode.classList.add('ok')">
+      </div>
+      <span class="adesivo-2" aria-hidden="true">● foto real</span>
+      <span class="adesivo" aria-hidden="true">Esse sou eu. O de verdade.</span>
+    </div>
+    <div>
+      <p class="tag"><b>06</b>Quem ensina</p>
+      <h2 id="t-sobre">Oi, eu sou André Azevedo.</h2>
+      <p style="margin-top:1.4rem">Sou engenheiro de software e crio conteúdo sobre inteligência artificial.</p>
+      <p>Trabalho com tecnologia todo dia e testo as ferramentas de IA antes de falar delas. O clone é uma das que eu mais uso.</p>
+      <p>Montei este curso pra te mostrar o caminho que eu sigo, explicado sem termo técnico e sem enrolação.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 8. PREÇO E GARANTIA ============ -->
+<section class="preco escuro grade" id="preco" aria-labelledby="t-preco">
+  <div class="wrap">
+    <p class="tag"><b>07</b>Investimento</p>
+    <h2 id="t-preco">Quanto custa</h2>
+
+    <!-- PREENCHER: valores do curso -->
+    <div class="oferta">
+      <div class="oferta-topo"><span>Clone de IA · acesso completo</span><span class="etq">+ bônus</span></div>
+      <p class="parcela"><small>à vista, sem mensalidade</small>R$ 24,90</p>
+      <p class="avista">ou 5x de <b>R$ 5,73</b> no cartão · acesso vitalício</p>
+      <a class="btn btn-grande" data-comprar href="#preco">
+        Quero garantir minha vaga
+        <span class="seta" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+      <!-- PREENCHER: formas de pagamento aceitas no seu checkout -->
+      <p class="pagamento">Pix · cartão · boleto — pagamento pela Cakto — acesso por e-mail</p>
+    </div>
+
+    <!-- PREENCHER: dias de garantia (mude o 7 aqui e nos outros textos) -->
+    <div class="garantia">
+      <div class="selo" aria-hidden="true">7<small>DIAS</small></div>
+      <p><b>Garantia de 7 dias.</b> Entrou, assistiu e achou que não é pra você? Pede o dinheiro de volta em até 7 dias. Devolvemos tudo, sem pergunta.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 9. PERGUNTAS FREQUENTES ============ -->
+<section aria-labelledby="t-faq">
+  <div class="wrap faq-grid">
+    <div>
+      <p class="tag"><b>08</b>Dúvidas</p>
+      <h2 id="t-faq">Perguntas que todo mundo faz</h2>
+      <!-- PREENCHER: seu contato de suporte -->
+      <p class="lead" style="margin-top:1rem">Ficou alguma dúvida? Me chama no <a href="https://wa.me/5562993045038?text=Oi%2C%20Andr%C3%A9!%20Tenho%20uma%20d%C3%BAvida%20sobre%20o%20curso%20Clone%20de%20IA.">WhatsApp</a> ou no Instagram <a href="https://www.instagram.com/andrezindevs.com.br/">@andrezindevs.com.br</a>.</p>
+    </div>
+    <div class="perguntas">
+      <details>
+        <summary>Preciso saber programar?</summary>
+        <div class="resp"><p>Não. Tudo é feito em sites e aplicativos com botões, como qualquer app que você já usa. Se você sabe mandar áudio no WhatsApp, consegue.</p></div>
+      </details>
+      <details>
+        <summary>Funciona no celular?</summary>
+        <div class="resp"><p>Sim. Dá pra assistir às aulas, gravar o vídeo de treino e criar os vídeos pelo celular. Algumas etapas ficam mais confortáveis no computador, e eu aviso quando for o caso.</p></div>
+      </details>
+      <details>
+        <summary>Quanto tempo leva pra ter o clone pronto?</summary>
+        <!-- PREENCHER: ajuste ao seu curso -->
+        <div class="resp"><p>Dá pra fazer o seu primeiro clone num fim de semana. As aulas são curtas e você assiste no seu ritmo, quando e quantas vezes quiser, porque o acesso é vitalício.</p></div>
+      </details>
+      <details>
+        <summary>Tem custo com ferramentas?</summary>
+        <!-- PREENCHER: confirme os valores das ferramentas que você ensina -->
+        <div class="resp"><p>Algumas ferramentas têm plano grátis pra testar, e outras cobram uma assinatura mensal se você for fazer muitos vídeos. No curso eu mostro as opções, quanto custa cada uma e por onde começar gastando pouco. Esse valor não está incluso no preço do curso.</p></div>
+      </details>
+      <details>
+        <summary>Como recebo o acesso?</summary>
+        <div class="resp"><p>Assim que o pagamento é aprovado, chega um e-mail com o seu login. No Pix e no cartão é na hora. No boleto leva até 2 dias úteis. Se não aparecer, olha a caixa de spam ou <a href="https://wa.me/5562993045038?text=Oi%2C%20Andr%C3%A9!%20Tenho%20uma%20d%C3%BAvida%20sobre%20o%20curso%20Clone%20de%20IA.">me chama no WhatsApp</a>.</p></div>
+      </details>
+      <details>
+        <summary>E se eu não gostar?</summary>
+        <div class="resp"><p>Você tem 7 dias de garantia. Pede o reembolso e recebe o valor de volta.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 10. CHAMADA FINAL ============ -->
+<section class="final" aria-labelledby="t-final">
+  <div class="wrap">
+    <h2 id="t-final">Seu próximo vídeo sai sem você na frente da câmera</h2>
+    <p>Grava uma vez, escreve sempre. Se não for pra você, tem 7 dias pra desistir.</p>
+    <a class="btn btn-grande btn-bloco btn-preto" data-comprar href="#preco">
+      Quero garantir minha vaga
+      <span class="seta" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a>
+    <p class="nota-btn">Só R$ 24,90 · garantia de 7 dias</p>
+  </div>
+  <div class="letreiro" aria-hidden="true"><span>
+    ESCREVE O TEXTO ● O CLONE GRAVA ● VOCÊ POSTA ● SEM CÂMERA ● SEM REGRAVAR ● SUA CARA ● SUA VOZ ● ESCREVE O TEXTO ● O CLONE GRAVA ● VOCÊ POSTA ● SEM CÂMERA ● SEM REGRAVAR ● SUA CARA ● SUA VOZ ●&nbsp;
+    ESCREVE O TEXTO ● O CLONE GRAVA ● VOCÊ POSTA ● SEM CÂMERA ● SEM REGRAVAR ● SUA CARA ● SUA VOZ ● ESCREVE O TEXTO ● O CLONE GRAVA ● VOCÊ POSTA ● SEM CÂMERA ● SEM REGRAVAR ● SUA CARA ● SUA VOZ ●&nbsp;
+  </span></div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="ano">2026</span> André Azevedo · Clone de IA</span>
+    <span><a href="https://www.instagram.com/andrezindevs.com.br/">Instagram @andrezindevs.com.br</a></span>
+  </div>
+</footer>
+
+<!-- Botão fixo no celular (aparece depois que a pessoa rola a página) -->
+<div class="fixo" id="fixo" aria-hidden="true">
+  <div class="info"><b>Clone de IA</b>R$ 24,90 · acesso vitalício</div>
+  <a class="btn" data-comprar href="#preco" tabindex="-1">Garantir vaga<span class="seta" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+</div>
+
+<script>
+  /* ============================================================
+     PREENCHER AQUI — só estes dois lugares
+     ============================================================ */
+
+  // Seu link de pagamento da Cakto (todos os botões usam este link):
+  const LINK_CAKTO = "https://pay.cakto.com.br/u6hpz62_1379811";
+
+  // ID do seu Pixel da Meta (Gerenciador de Eventos > Fontes de dados > número de 15-16 dígitos).
+  // Deixe "" enquanto não tiver. Com o ID preenchido, a página registra:
+  //   PageView (visita), ViewContent (chegou no preço) e InitiateCheckout (clicou em comprar).
+  //   A compra (Purchase) é registrada pela Cakto: cadastre este mesmo pixel nas configurações do produto lá.
+  const PIXEL_ID = "";
+
+  // COLE AQUI O LINK DO VÍDEO (YouTube, Vimeo ou arquivo .mp4). Deixe "" enquanto não tiver.
+  const VIDEO_URL = "";
+
+  /* ============================================================
+     Daqui pra baixo não precisa mexer
+     ============================================================ */
+
+  // 0. Pixel da Meta (só carrega se PIXEL_ID estiver preenchido)
+  if (PIXEL_ID) {
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+    document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', PIXEL_ID);
+    fbq('track', 'PageView');
+  }
+  function evento(nome, dados){ if (window.fbq) fbq('track', nome, dados || {}); }
+  const OFERTA = { content_name: 'Curso Clone de IA', value: 24.90, currency: 'BRL' };
+
+  // 1. Botões de compra: mesma aba, mesmo link
+  document.querySelectorAll("[data-comprar]").forEach(a => {
+    if (LINK_CAKTO && !LINK_CAKTO.includes("COLE-SEU-LINK")) a.href = LINK_CAKTO;
+    a.removeAttribute("target");
+    a.addEventListener("click", () => evento("InitiateCheckout", OFERTA));
+  });
+
+  // ViewContent: uma vez, quando a pessoa chega na seção de preço
+  (function(){
+    const preco = document.getElementById("preco");
+    if (!preco || !("IntersectionObserver" in window)) return;
+    const io = new IntersectionObserver(es => {
+      if (es.some(e => e.isIntersecting)) { evento("ViewContent", OFERTA); io.disconnect(); }
+    }, { threshold: .3 });
+    io.observe(preco);
+  })();
+
+  // 2. Vídeo: só carrega quando a pessoa aperta o play
+  (function(){
+    const caixa = document.getElementById("video");
+    const capa = document.getElementById("videoCapa");
+    const legenda = document.getElementById("videoLegenda");
+
+    function montar(url){
+      let m;
+      if ((m = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{11})/))) {
+        return `<iframe src="https://www.youtube-nocookie.com/embed/${m[1]}?autoplay=1&rel=0&modestbranding=1&playsinline=1" title="Vídeo de apresentação do curso" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+      }
+      if ((m = url.match(/vimeo\.com\/(?:video\/)?(\d+)/))) {
+        return `<iframe src="https://player.vimeo.com/video/${m[1]}?autoplay=1&dnt=1" title="Vídeo de apresentação do curso" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
+      }
+      if (/\.(mp4|webm|mov)(\?|$)/i.test(url)) {
+        return `<video src="${url}" controls autoplay playsinline preload="none"></video>`;
+      }
+      return null;
+    }
+
+    if (!VIDEO_URL) {
+      legenda.textContent = "Vídeo em breve";
+      capa.setAttribute("aria-label", "Vídeo de apresentação em breve");
+      capa.disabled = true; capa.style.cursor = "default";
+      return;
+    }
+    capa.addEventListener("click", () => {
+      const html = montar(VIDEO_URL.trim());
+      if (html) { caixa.classList.remove("cantos"); caixa.innerHTML = html; }
+    });
+  })();
+
+  // 3. Botão fixo no celular: aparece quando o botão do topo sai da tela
+  //    e some quando a seção de preço ou o final estão visíveis
+  (function(){
+    const fixo = document.getElementById("fixo");
+    const btnFixo = fixo.querySelector("a");
+    const vistos = new Map();
+    const alvos = [document.getElementById("ctaTopo"), document.getElementById("preco"), document.querySelector(".final")];
+    if (!("IntersectionObserver" in window)) return;
+    const io = new IntersectionObserver(entradas => {
+      entradas.forEach(e => vistos.set(e.target, e.isIntersecting));
+      const topoVisivel = vistos.get(alvos[0]) !== false;
+      const outroVisivel = vistos.get(alvos[1]) || vistos.get(alvos[2]);
+      const mostrar = !topoVisivel && !outroVisivel && window.scrollY > 200;
+      fixo.classList.toggle("on", mostrar);
+      fixo.setAttribute("aria-hidden", String(!mostrar));
+      btnFixo.tabIndex = mostrar ? 0 : -1;
+    });
+    alvos.forEach(a => a && io.observe(a));
+  })();
+
+  document.getElementById("ano").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
