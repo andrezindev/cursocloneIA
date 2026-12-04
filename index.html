@@ -168,7 +168,7 @@
   .hero .sub{font-size:clamp(1.05rem,3.6vw,1.3rem);color:var(--cinza-escuro);max-width:33rem;margin:1.3rem auto 2.4rem}
 
   .video{
-    position:relative;max-width:940px;margin:0 auto;aspect-ratio:16/9;border-radius:var(--raio);overflow:hidden;
+    position:relative;max-width:360px;margin:0 auto;aspect-ratio:9/16;border-radius:var(--raio);overflow:hidden;
     background:var(--preto-2);border:1px solid var(--linha-escura);
   }
   .video iframe,.video video{position:absolute;inset:0;width:100%;height:100%;border:0}
@@ -178,7 +178,7 @@
   }
   .video-capa img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
   .video-play{
-    position:relative;z-index:2;width:84px;height:84px;border-radius:50%;background:var(--azul);
+    position:relative;top:2.6rem;z-index:2;width:76px;height:76px;border-radius:50%;background:var(--azul);
     display:grid;place-items:center;transition:transform .15s
   }
   .video-capa:hover .video-play{transform:scale(1.08)}
@@ -364,12 +364,12 @@
          no <script> no fim da página. Aceita:
            • YouTube:  https://www.youtube.com/watch?v=XXXXXXXX  ou  https://youtu.be/XXXXXXXX
            • Vimeo:    https://vimeo.com/123456789
-           • Arquivo:  fotos/apresentacao.mp4  (ou um link .mp4)
+           • Arquivo:  video/apresentacao.mp4  (ou um link .mp4)
          O vídeo só carrega quando a pessoa aperta o play, então a página não fica pesada.
-         Capa do vídeo (opcional): fotos/capa-video.jpg (1280x720). -->
-    <div class="video cantos" id="video">
+         O quadro é vertical (9:16). Capa do vídeo: fotos/capa-video.jpg (720x1280). -->
+    <div class="video" id="video">
       <button type="button" class="video-capa" id="videoCapa" aria-label="Assistir ao vídeo de apresentação do curso">
-        <img src="fotos/capa-video.jpg" alt="" loading="lazy" onerror="this.remove()">
+        <img src="fotos/capa-video.jpg" alt="" width="720" height="1280" onerror="this.remove()">
         <span class="ui-topo" aria-hidden="true">
           <span class="ui-pill"><span class="ui-rec"></span>REC</span>
           <span class="ui-pill">clone_v1.mp4</span>
@@ -378,8 +378,7 @@
           <svg width="30" height="30" viewBox="0 0 24 24" fill="#0A0A0B"><path d="M8 5.5v13l10.5-6.5z"/></svg>
         </span>
         <span class="ui-base" aria-hidden="true">
-          <span class="ui-pill" id="videoLegenda">Assista: 2 min explicando tudo</span>
-          <span class="ui-pill some-mob"><span class="onda"><i></i><i></i><i></i><i></i><i></i></span>áudio: sua voz</span>
+          <span class="ui-pill" id="videoLegenda">Assista: 1 min com som</span>
         </span>
       </button>
     </div>
@@ -628,7 +627,7 @@
   const PIXEL_ID = "";
 
   // COLE AQUI O LINK DO VÍDEO (YouTube, Vimeo ou arquivo .mp4). Deixe "" enquanto não tiver.
-  const VIDEO_URL = "";
+  const VIDEO_URL = "video/apresentacao.mp4";
 
   /* ============================================================
      Daqui pra baixo não precisa mexer
@@ -679,7 +678,7 @@
         return `<iframe src="https://player.vimeo.com/video/${m[1]}?autoplay=1&dnt=1" title="Vídeo de apresentação do curso" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
       }
       if (/\.(mp4|webm|mov)(\?|$)/i.test(url)) {
-        return `<video src="${url}" controls autoplay playsinline preload="none"></video>`;
+        return `<video src="${url}" poster="fotos/capa-video.jpg" controls autoplay playsinline preload="none"></video>`;
       }
       return null;
     }
