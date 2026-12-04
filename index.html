@@ -256,56 +256,6 @@
     .mod.bonus h3{font-size:1.5rem}
   }
 
-  /* ---------- PASSO A PASSO ---------- */
-  .passos{margin-top:3rem;display:grid;gap:.8rem;counter-reset:p}
-  .passo{background:#fff;border:1px solid var(--linha-clara);border-radius:var(--raio);padding:1.4rem;position:relative}
-  .passo .topo{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.6rem}
-  .passo .num{font-family:var(--f-titulo);font-weight:800;font-size:2.4rem;line-height:1;letter-spacing:-.04em}
-  .passo .tempo{font-family:var(--f-mono);font-size:.72rem;background:var(--claro);border:1px solid var(--linha-clara);padding:.25rem .6rem;border-radius:999px}
-  .passo h3{margin-bottom:.4rem}
-  .passo p{margin:0;color:var(--cinza-claro);font-size:.98rem}
-  .passo .barra-prog{margin-top:1.3rem;height:4px;border-radius:4px;background:var(--claro-2);overflow:hidden}
-  .passo .barra-prog i{display:block;height:100%;background:var(--preto)}
-  .passo:last-child{background:var(--preto);color:#fff;border-color:var(--preto)}
-  .passo:last-child p{color:var(--cinza-escuro)}
-  .passo:last-child .num{color:var(--azul)}
-  .passo:last-child .tempo{background:var(--preto-3);border-color:var(--linha-escura);color:#fff}
-  .passo:last-child .barra-prog{background:var(--linha-escura)}
-  .passo:last-child .barra-prog i{background:var(--azul)}
-  @media (min-width:700px){.passos{grid-template-columns:repeat(2,1fr)}}
-  @media (min-width:1000px){.passos{grid-template-columns:repeat(4,1fr)}}
-
-  .prints{margin-top:3rem;display:grid;grid-template-columns:repeat(2,1fr);gap:.8rem}
-  .prints .ph{aspect-ratio:4/3}
-  .prints .ph:nth-child(3){grid-column:1/-1;aspect-ratio:16/9}
-  @media (min-width:900px){.prints{grid-template-columns:repeat(3,1fr)}.prints .ph:nth-child(3){grid-column:auto;aspect-ratio:4/3}}
-  .prints-legenda{font-family:var(--f-mono);font-size:.75rem;color:var(--cinza-claro);margin-top:.9rem}
-
-  /* ---------- INCLUSO ---------- */
-  .incluso-grid{display:grid;gap:2.5rem}
-  @media (min-width:900px){.incluso-grid{grid-template-columns:.9fr 1.1fr;gap:4.5rem;align-items:start}}
-  .lista-inc{list-style:none;margin:0;padding:0;border-top:1px solid var(--linha-escura)}
-  .lista-inc li{display:flex;align-items:center;gap:1rem;padding:1.05rem 0;border-bottom:1px solid var(--linha-escura)}
-  .lista-inc .ck{flex:none;width:28px;height:28px;border-radius:8px;background:var(--azul);color:var(--preto);display:grid;place-items:center}
-  .lista-inc .txt{flex:1}
-  .lista-inc .val{font-family:var(--f-mono);font-size:.8rem;color:var(--cinza-escuro);text-align:right}
-
-  /* ---------- SOBRE MIM ---------- */
-  .sobre-grid{display:grid;gap:2.5rem;align-items:center}
-  @media (min-width:800px){.sobre-grid{grid-template-columns:.85fr 1.15fr;gap:4.5rem}}
-  .foto{position:relative;max-width:400px;margin:0 auto;width:100%}
-  .foto .ph{aspect-ratio:4/5;border-radius:28px}
-  .foto .adesivo{
-    position:absolute;z-index:3;right:-.5rem;bottom:1.5rem;transform:rotate(-6deg);
-    background:var(--azul);color:var(--preto);font-family:var(--f-titulo);font-weight:700;font-size:.85rem;
-    padding:.6rem .95rem;border-radius:12px;line-height:1.2;max-width:12rem
-  }
-  .foto .adesivo-2{
-    position:absolute;z-index:3;left:-.4rem;top:1.4rem;transform:rotate(4deg);
-    background:var(--preto);color:#fff;font-family:var(--f-mono);font-size:.72rem;padding:.4rem .7rem;border-radius:999px
-  }
-  .sobre p{font-size:1.1rem}
-
   /* ---------- PREÇO ---------- */
   .preco{text-align:center}
   .oferta{
@@ -523,7 +473,7 @@
   </div>
 </section>
 
-<!-- ============ 8. PREÇO E GARANTIA ============ -->
+<!-- ============ 4. PREÇO E GARANTIA ============ -->
 <section class="preco escuro grade" id="preco" aria-labelledby="t-preco">
   <div class="wrap">
     <p class="tag"><b>03</b>Investimento</p>
@@ -550,7 +500,7 @@
   </div>
 </section>
 
-<!-- ============ 4. O QUE VOCÊ VAI APRENDER ============ -->
+<!-- ============ 5. O QUE VOCÊ VAI APRENDER ============ -->
 <section aria-labelledby="t-mod">
   <div class="wrap">
     <p class="tag"><b>04</b>Conteúdo</p>
@@ -591,103 +541,11 @@
   </div>
 </section>
 
-<!-- ============ 5. COMO FUNCIONA ============ -->
-<section aria-labelledby="t-passos" style="background:var(--claro-2)">
-  <div class="wrap">
-    <p class="tag"><b>05</b>Passo a passo</p>
-    <h2 id="t-passos">Do zero ao clone pronto, em 4 passos</h2>
-
-    <!-- PREENCHER: ajuste os tempos se forem diferentes -->
-    <div class="passos">
-      <div class="passo">
-        <div class="topo"><span class="num">01</span><span class="tempo">10 min</span></div>
-        <h3>Você entra no curso</h3>
-        <p>Recebe o acesso por e-mail e assiste à primeira aula.</p>
-        <div class="barra-prog" aria-hidden="true"><i style="width:25%"></i></div>
-      </div>
-      <div class="passo">
-        <div class="topo"><span class="num">02</span><span class="tempo">~30 min</span></div>
-        <h3>Grava o vídeo de treino</h3>
-        <p>Uma vez só, com o celular, seguindo o roteiro que eu te passo.</p>
-        <div class="barra-prog" aria-hidden="true"><i style="width:50%"></i></div>
-      </div>
-      <div class="passo">
-        <div class="topo"><span class="num">03</span><span class="tempo">1 tarde</span></div>
-        <h3>Cria o clone e a voz</h3>
-        <p>Sobe o vídeo na ferramenta, ajusta a voz e espera ela processar.</p>
-        <div class="barra-prog" aria-hidden="true"><i style="width:75%"></i></div>
-      </div>
-      <div class="passo">
-        <div class="topo"><span class="num">04</span><span class="tempo">minutos/vídeo</span></div>
-        <h3>Escreve e publica</h3>
-        <p>Daqui pra frente: digita o texto, o vídeo sai pronto pra postar.</p>
-        <div class="barra-prog" aria-hidden="true"><i style="width:100%"></i></div>
-      </div>
-    </div>
-
-    <!-- PRINTS do clone funcionando (horizontal, 4:3). Arquivos: fotos/print-1.jpg, print-2.jpg, print-3.jpg -->
-    <div class="prints">
-      <div class="ph" data-rotulo="PRINT: tela da ferramenta criando o avatar">
-        <img src="fotos/print-1.jpg" alt="Print da ferramenta criando o avatar a partir do vídeo de treino" loading="lazy" onerror="this.remove()" onload="this.parentNode.classList.add('ok')">
-      </div>
-      <div class="ph" data-rotulo="PRINT: texto sendo digitado para o clone falar">
-        <img src="fotos/print-2.jpg" alt="Print do texto sendo digitado para o clone falar" loading="lazy" onerror="this.remove()" onload="this.parentNode.classList.add('ok')">
-      </div>
-      <div class="ph" data-rotulo="PRINT: vídeo pronto postado no Instagram">
-        <img src="fotos/print-3.jpg" alt="Print de um vídeo feito com o clone já publicado no Instagram" loading="lazy" onerror="this.remove()" onload="this.parentNode.classList.add('ok')">
-      </div>
-    </div>
-    <p class="prints-legenda">// prints reais do meu clone funcionando</p>
-  </div>
-</section>
-
-<!-- ============ 6. O QUE ESTÁ INCLUSO ============ -->
-<section class="escuro" aria-labelledby="t-inc">
-  <div class="wrap incluso-grid">
-    <div>
-      <p class="tag"><b>06</b>Incluso</p>
-      <h2 id="t-inc">O que você leva</h2>
-      <p class="lead" style="margin-top:1rem">Sem letra miúda. É isso aqui que você recebe quando entra.</p>
-    </div>
-
-    <!-- PREENCHER: confira cada item e o tempo de acesso -->
-    <ul class="lista-inc">
-      <li><span class="ck" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><span class="txt">Aulas em vídeo</span><span class="val">4 módulos + bônus</span></li>
-      <li><span class="ck" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><span class="txt">Tempo de acesso</span><span class="val">vitalício</span></li>
-      <li><span class="ck" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><span class="txt">Módulo bônus surpresa</span><span class="val">incluso</span></li>
-      <li><span class="ck" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><span class="txt">Suporte para dúvidas</span><span class="val"><a href="https://wa.me/5562993045038?text=Oi%2C%20Andr%C3%A9!%20Tenho%20uma%20d%C3%BAvida%20sobre%20o%20curso%20Clone%20de%20IA.">WhatsApp</a></span></li>
-      <li><span class="ck" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><span class="txt">Atualizações quando as ferramentas mudarem</span><span class="val">incluso</span></li>
-      <li><span class="ck" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><span class="txt">Funciona no celular e no computador</span><span class="val">sim</span></li>
-    </ul>
-  </div>
-</section>
-
-<!-- ============ 7. SOBRE MIM ============ -->
-<section class="sobre" aria-labelledby="t-sobre">
-  <div class="wrap sobre-grid">
-    <div class="foto">
-      <!-- FOTO: sua foto real (vertical, 4:5, natural, sem filtro pesado). Arquivo: fotos/eu.jpg -->
-      <div class="ph" data-rotulo="FOTO: você (vertical, 4:5)">
-        <img src="fotos/eu.jpg" alt="Foto de André Azevedo, criador do curso Clone de IA" loading="lazy" onerror="this.remove()" onload="this.parentNode.classList.add('ok')">
-      </div>
-      <span class="adesivo-2" aria-hidden="true">● foto real</span>
-      <span class="adesivo" aria-hidden="true">Esse sou eu. O de verdade.</span>
-    </div>
-    <div>
-      <p class="tag"><b>07</b>Quem ensina</p>
-      <h2 id="t-sobre">Oi, eu sou André Azevedo.</h2>
-      <p style="margin-top:1.4rem">Sou engenheiro de software e crio conteúdo sobre inteligência artificial.</p>
-      <p>Trabalho com tecnologia todo dia e testo as ferramentas de IA antes de falar delas. O clone é uma das que eu mais uso.</p>
-      <p>Montei este curso pra te mostrar o caminho que eu sigo, explicado sem termo técnico e sem enrolação.</p>
-    </div>
-  </div>
-</section>
-
-<!-- ============ 9. PERGUNTAS FREQUENTES ============ -->
+<!-- ============ 6. PERGUNTAS FREQUENTES ============ -->
 <section aria-labelledby="t-faq" style="border-top:1px solid var(--linha-clara)">
   <div class="wrap faq-grid">
     <div>
-      <p class="tag"><b>08</b>Dúvidas</p>
+      <p class="tag"><b>05</b>Dúvidas</p>
       <h2 id="t-faq">Perguntas que todo mundo faz</h2>
       <!-- PREENCHER: seu contato de suporte -->
       <p class="lead" style="margin-top:1rem">Ficou alguma dúvida? Me chama no <a href="https://wa.me/5562993045038?text=Oi%2C%20Andr%C3%A9!%20Tenho%20uma%20d%C3%BAvida%20sobre%20o%20curso%20Clone%20de%20IA.">WhatsApp</a> ou no Instagram <a href="https://www.instagram.com/andrezindevs.com.br/">@andrezindevs.com.br</a>.</p>
@@ -723,7 +581,7 @@
   </div>
 </section>
 
-<!-- ============ 10. CHAMADA FINAL ============ -->
+<!-- ============ 7. CHAMADA FINAL ============ -->
 <section class="final" aria-labelledby="t-final">
   <div class="wrap">
     <h2 id="t-final">Seu próximo vídeo sai sem você na frente da câmera</h2>
